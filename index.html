@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrea Beatrice Zandrino — Data Scientist</title>
+  <meta name="description" content="Portfolio di Andrea Beatrice Zandrino, Data Scientist: NLP, LLM e business analytics. MSc Data Science and Business Analytics, Università Bocconi.">
+  <meta property="og:title" content="Andrea Beatrice Zandrino — Data Scientist">
+  <meta property="og:description" content="NLP, LLM & business analytics. MSc Data Science and Business Analytics, Bocconi.">
+  <meta name="theme-color" content="#0F0809">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B3143C'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='28' fill='%23F5EDE6'%3EAZ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Vai al contenuto</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" aria-label="Home"><span class="mono">AZ</span><span class="nav__dot">.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#about" data-i18n="nav.about">Chi sono</a></li>
+        <li><a href="#journey" data-i18n="nav.journey">Percorso</a></li>
+        <li><a href="#thesis" data-i18n="nav.thesis">Tesi</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Competenze</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Progetti</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contatti</a></li>
+      </ul>
+    </nav>
+    <div class="nav__right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="it" aria-pressed="true">IT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="nav__burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__fade" aria-hidden="true"></div>
+      <div class="hero__content container">
+        <p class="hero__prompt mono"><span class="c-cherry">&gt;&gt;&gt;</span> <span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+        <h1 class="hero__title">Andrea Beatrice<br><span class="hl">Zandrino</span></h1>
+        <p class="hero__role mono">Data Scientist · NLP &amp; Business Analytics</p>
+        <p class="hero__lede" data-i18n="hero.lede">Trasformo testi e dati disordinati in analisi chiare: dalla classificazione di keyword multilingue alla valutazione di documenti societari con gli LLM.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#thesis" data-i18n="hero.cta1">Esplora la tesi</a>
+          <a class="btn btn--ghost" href="assets/cv/CV_Zandrino_ITA.pdf" data-cv download data-i18n="hero.cta2">Scarica il CV</a>
+        </div>
+      </div>
+      <aside class="readout mono" aria-hidden="true">
+        <div class="readout__head"><span class="pulse"></span> <span data-i18n="hero.live">k-means in tempo reale</span></div>
+        <div class="readout__row"><span>k</span><b id="roK">4</b></div>
+        <div class="readout__row"><span data-i18n="hero.iter">iterazione</span><b id="roIter">0</b></div>
+        <div class="readout__row"><span data-i18n="hero.inertia">inerzia</span><b id="roInertia">—</b></div>
+        <div class="readout__row"><span>n</span><b id="roN">0</b></div>
+        <div class="readout__hint" data-i18n="hero.hint">clicca sul grafico per rigenerare i dati</div>
+      </aside>
+      <a class="hero__scroll mono" href="#about" aria-label="Scroll"><span>scroll</span><i></i></a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section container" id="about">
+      <header class="section__head reveal">
+        <span class="section__idx mono">01</span>
+        <h2 data-i18n="about.title">Chi sono</h2>
+      </header>
+      <div class="about">
+        <div class="about__text reveal">
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+          <p data-i18n="about.p3"></p>
+        </div>
+        <div class="about__side">
+          <div class="card card--now reveal">
+            <span class="tag mono"><span class="pulse"></span> <span data-i18n="about.now">Ora</span></span>
+            <h3>Junior Data Scientist &amp; Data Analyst</h3>
+            <p class="muted">Marcana Srl · <span data-i18n="about.remote">Milano, da remoto</span></p>
+            <p data-i18n="about.nowText"></p>
+          </div>
+          <div class="card reveal">
+            <span class="tag mono" data-i18n="about.langs">Lingue · QCER</span>
+            <ul class="cefr" id="cefr"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section class="section container" id="journey">
+      <header class="section__head reveal">
+        <span class="section__idx mono">02</span>
+        <h2 data-i18n="journey.title">Percorso</h2>
+        <p class="section__sub" data-i18n="journey.sub"></p>
+      </header>
+      <figure class="chart-card reveal">
+        <div class="chart-card__top">
+          <figcaption class="chart-card__title" data-i18n="journey.chart">Formazione ed esperienze, 2016 – oggi</figcaption>
+          <ul class="legend" id="ganttLegend"></ul>
+        </div>
+        <div class="scroll-x"><svg id="gantt" class="chart" role="img"></svg></div>
+      </figure>
+      <div class="xp" id="xpList"></div>
+    </section>
+
+    <!-- ============ THESIS ============ -->
+    <section class="section thesis" id="thesis">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__idx mono">03</span>
+          <span class="kicker mono" data-i18n="thesis.kicker">Tesi magistrale · Università Bocconi · 2026</span>
+          <h2 class="thesis__title">Corporate Sustainability Due Diligence: <span class="hl">NLP Evidence</span> from French Plans de Vigilance</h2>
+          <p class="muted" data-i18n="thesis.supervisor">Relatore: Prof. Clément Mazet-Sonilhac</p>
+        </header>
+
+        <div class="thesis__intro reveal">
+          <p data-i18n="thesis.abstract"></p>
+          <div class="thesis__actions">
+            <a class="btn btn--primary" href="assets/thesis/Zandrino_MSc_Thesis.pdf" target="_blank" rel="noopener" data-i18n="thesis.pdf">Leggi la tesi (PDF)</a>
+            <ul class="chips mono">
+              <li>TF-IDF</li><li>n-gram</li><li>LIX · Flesch</li><li>RAG</li><li>gpt-4o-mini</li><li>JSON schema</li><li>Spearman ρ</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- il progetto in numeri -->
+        <div class="stats" aria-label="Numbers">
+          <div class="stat reveal">
+            <b class="stat__num" data-count="869">0</b>
+            <span class="stat__label" data-i18n="stats.pdv">Plans de Vigilance analizzati</span>
+          </div>
+          <div class="stat reveal">
+            <b class="stat__num" data-count="176">0</b>
+            <span class="stat__label" data-i18n="stats.firms">aziende analizzate</span>
+          </div>
+          <div class="stat reveal">
+            <b class="stat__num" data-count="2177">0</b>
+            <span class="stat__label" data-i18n="stats.ect">trascrizioni di earnings call</span>
+          </div>
+          <div class="stat reveal">
+            <b class="stat__num" data-count="6">0</b>
+            <span class="stat__label" data-i18n="stats.dims">dimensioni di qualità misurate</span>
+          </div>
+        </div>
+
+        <!-- step 1: pipeline -->
+        <div class="step reveal">
+          <div class="step__label"><span class="mono c-cherry">3.1</span> <h3 data-i18n="t1.title">La pipeline</h3></div>
+          <p class="step__text" data-i18n="t1.text"></p>
+          <div class="pipeline" id="pipeline">
+            <div class="pnode">
+              <span class="pnode__k mono" data-i18n="p.a.k">Corpus</span>
+              <b data-i18n="p.a.t">869 Plans de Vigilance</b>
+              <span data-i18n="p.a.d">176 aziende · 2018–2025</span>
+            </div>
+            <svg class="pconn" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path class="flow" d="M0 50 H60"/></svg>
+            <div class="pnode">
+              <span class="pnode__k mono">Preprocessing</span>
+              <b data-i18n="p.b.t">PDF → testo</b>
+              <span data-i18n="p.b.d">pulizia, normalizzazione, frasi e chunk</span>
+            </div>
+            <svg class="pconn" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path class="flow" d="M0 50 C30 50 30 22 60 22"/><path class="flow" d="M0 50 C30 50 30 78 60 78"/></svg>
+            <div class="pstack">
+              <div class="pnode">
+                <span class="pnode__k mono" data-i18n="p.c1.k">NLP rule-based</span>
+                <span data-i18n="p.c1.d">dizionari, TF-IDF, n-gram, leggibilità</span>
+                <ul class="chips chips--sm mono"><li>Completeness</li><li>Specificity</li><li>Clarity</li><li>Cheap talk</li></ul>
+              </div>
+              <div class="pnode pnode--llm">
+                <span class="pnode__k mono">LLM + RAG</span>
+                <span data-i18n="p.c2.d">gpt-4o-mini, T = 0, output JSON, run ripetuti</span>
+                <ul class="chips chips--sm mono"><li>Actionability</li><li>Hedging</li></ul>
+              </div>
+            </div>
+            <svg class="pconn" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path class="flow" d="M0 22 C30 22 30 50 60 50"/><path class="flow" d="M0 78 C30 78 30 50 60 50"/></svg>
+            <div class="pnode pnode--out">
+              <span class="pnode__k mono">Output</span>
+              <b data-i18n="p.d.t">6 punteggi per firm-year</b>
+              <span data-i18n="p.d.d">+ evidenze testuali tracciabili</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- step 2: metrics -->
+        <div class="step reveal">
+          <div class="step__label"><span class="mono c-cherry">3.2</span> <h3 data-i18n="t2.title">Sei dimensioni di qualità</h3></div>
+          <p class="step__text" data-i18n="t2.text"></p>
+          <div class="metrics" id="metrics"></div>
+          <p class="note mono" data-i18n="t2.note"></p>
+        </div>
+
+        <!-- step 3: pillars -->
+        <div class="step step--split reveal">
+          <div>
+            <div class="step__label"><span class="mono c-cherry">3.3</span> <h3 data-i18n="t3.title">La copertura legale è quasi satura</h3></div>
+            <p class="step__text" data-i18n="t3.text"></p>
+          </div>
+          <figure class="chart-card">
+            <figcaption class="chart-card__title" data-i18n="t3.chart"></figcaption>
+            <svg id="pillars" class="chart" role="img"></svg>
+            <details class="tableview"><summary data-i18n="ui.table">Mostra tabella</summary><div id="pillarsTable"></div></details>
+          </figure>
+        </div>
+
+        <!-- step 4: heatmap -->
+        <div class="step step--split step--rev reveal">
+          <div>
+            <div class="step__label"><span class="mono c-cherry">3.4</span> <h3 data-i18n="t4.title">Correlate, ma non ridondanti</h3></div>
+            <p class="step__text" data-i18n="t4.text"></p>
+          </div>
+          <figure class="chart-card">
+            <div class="chart-card__top">
+              <figcaption class="chart-card__title" data-i18n="t4.chart"></figcaption>
+            </div>
+            <svg id="heatmap" class="chart chart--square" role="img"></svg>
+            <div class="scale" id="heatScale"></div>
+            <details class="tableview"><summary data-i18n="ui.table">Mostra tabella</summary><div id="heatTable"></div></details>
+          </figure>
+        </div>
+
+        <!-- step 5: earnings calls -->
+        <div class="step reveal">
+          <div class="step__label"><span class="mono c-cherry">3.5</span> <h3 data-i18n="t5.title">Poco visibile agli investitori</h3></div>
+          <p class="step__text" data-i18n="t5.text"></p>
+          <div class="grid2">
+            <figure class="chart-card">
+              <figcaption class="chart-card__title" data-i18n="t5.chartA"></figcaption>
+              <svg id="ectBars" class="chart" role="img"></svg>
+              <details class="tableview"><summary data-i18n="ui.table">Mostra tabella</summary><div id="ectBarsTable"></div></details>
+            </figure>
+            <figure class="chart-card">
+              <div class="chart-card__top">
+                <figcaption class="chart-card__title" data-i18n="t5.chartB"></figcaption>
+                <ul class="legend" id="ectLegend"></ul>
+              </div>
+              <svg id="ectLine" class="chart" role="img"></svg>
+              <p class="note mono" data-i18n="t5.noteB"></p>
+              <details class="tableview"><summary data-i18n="ui.table">Mostra tabella</summary><div id="ectLineTable"></div></details>
+            </figure>
+          </div>
+        </div>
+
+        <!-- step 6: highlighter -->
+        <div class="step reveal">
+          <div class="step__label"><span class="mono c-cherry">3.6</span> <h3 data-i18n="t6.title">Il testo, evidenziato</h3></div>
+          <p class="step__text" data-i18n="t6.text"></p>
+          <div class="tabs" role="tablist" id="quoteTabs"></div>
+          <ul class="legend legend--marks" id="markLegend"></ul>
+          <div class="quotes" id="quotes"></div>
+        </div>
+
+        <!-- findings -->
+        <div class="step reveal">
+          <div class="step__label"><span class="mono c-cherry">3.7</span> <h3 data-i18n="t7.title">Cosa emerge</h3></div>
+          <div class="findings">
+            <article class="finding"><span class="finding__n mono">01</span><h4 data-i18n="f1.t"></h4><p data-i18n="f1.d"></p></article>
+            <article class="finding"><span class="finding__n mono">02</span><h4 data-i18n="f2.t"></h4><p data-i18n="f2.d"></p></article>
+            <article class="finding"><span class="finding__n mono">03</span><h4 data-i18n="f3.t"></h4><p data-i18n="f3.d"></p></article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section container" id="skills">
+      <header class="section__head reveal">
+        <span class="section__idx mono">04</span>
+        <h2 data-i18n="skills.title">Competenze</h2>
+        <p class="section__sub" data-i18n="skills.sub"></p>
+      </header>
+      <figure class="chart-card reveal">
+        <div class="scroll-x"><svg id="skillGraph" class="chart" role="img"></svg></div>
+      </figure>
+      <ul class="chips chips--soft reveal" id="softSkills"></ul>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section container" id="projects">
+      <header class="section__head reveal">
+        <span class="section__idx mono">05</span>
+        <h2 data-i18n="projects.title">Progetti</h2>
+      </header>
+      <div class="projects">
+        <article class="project reveal">
+          <div class="project__viz" aria-hidden="true"><svg id="projSpark" viewBox="0 0 320 120" preserveAspectRatio="none"></svg></div>
+          <div class="project__body">
+            <ul class="chips chips--sm mono"><li>NLP</li><li>LLM · RAG</li><li>Python</li></ul>
+            <h3 data-i18n="projects.p1.t"></h3>
+            <p data-i18n="projects.p1.d"></p>
+            <div class="project__links">
+              <a href="#thesis" class="link" data-i18n="projects.case">Caso di studio →</a>
+              <a href="assets/thesis/Zandrino_MSc_Thesis.pdf" target="_blank" rel="noopener" class="link">PDF ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="project project--soon reveal">
+          <div class="project__body">
+            <span class="tag mono"><span class="pulse"></span> <span data-i18n="projects.soonTag">in lavorazione</span></span>
+            <h3 data-i18n="projects.soon.t"></h3>
+            <p data-i18n="projects.soon.d"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section container contact" id="contact">
+      <header class="section__head reveal">
+        <span class="section__idx mono">06</span>
+        <h2 data-i18n="contact.title">Parliamo di dati</h2>
+        <p class="section__sub" data-i18n="contact.sub"></p>
+      </header>
+      <div class="contact__grid reveal">
+        <a class="contact__item" href="mailto:a.zandrino@icloud.com">
+          <span class="mono muted">email</span><b>a.zandrino@icloud.com</b>
+        </a>
+        <a class="contact__item" href="https://www.linkedin.com/in/andrea-beatrice-zandrino-aa0297226" target="_blank" rel="noopener">
+          <span class="mono muted">linkedin</span><b>andrea-beatrice-zandrino ↗</b>
+        </a>
+        <a class="contact__item" href="assets/cv/CV_Zandrino_ITA.pdf" download>
+          <span class="mono muted">CV · PDF</span><b data-i18n="contact.cvIt">Curriculum in italiano ↓</b>
+        </a>
+        <a class="contact__item" href="assets/cv/CV_Zandrino_ENG.pdf" download>
+          <span class="mono muted">CV · PDF</span><b data-i18n="contact.cvEn">Curriculum in inglese ↓</b>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container mono">
+    <span>© 2026 Andrea Beatrice Zandrino · Milano</span>
+    <span data-i18n="footer.note">Dati reali, dalla tesi. Nessun dato è stato maltrattato.</span>
+  </footer>
+
+  <div class="tooltip mono" id="tooltip" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
