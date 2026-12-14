@@ -1,5 +1,5 @@
 /* =========================================================
-   Andrea Beatrice Zandrino — portfolio
+   Andrea B. Zandrino — portfolio
    Palette: cherry su fondo scuro
    ========================================================= */
 :root {
@@ -23,9 +23,11 @@
 
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Space Grotesk", var(--font-sans);
+  --font-pixel: "Jersey 15", var(--font-mono);
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
 
-  --radius: 14px;
+  --radius: 0px;
+  --px: 4px;                  /* unità pixel */
   --maxw: 1180px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -449,3 +451,86 @@ svg .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashof
 svg .ping { transform-box: fill-box; transform-origin: center; animation: ping 2s ease-out infinite; }
 @keyframes ping { from { transform: scale(1); opacity: .8; } to { transform: scale(3); opacity: 0; } }
 .settled *, .settled { transition-delay: 0s !important; }
+
+/* =========================================================
+   STRATO PIXEL — pixel art moderna
+   angoli a gradino, ombre nette, font pixel per titoli e numeri
+   ========================================================= */
+:root {
+  --notch: polygon(0 var(--px), var(--px) var(--px), var(--px) 0, calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px),
+                   100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%,
+                   var(--px) 100%, var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px)));
+  --shadow-px: 4px 4px 0 0 #000;
+}
+/* il font pixel solo dove il testo è grande: sotto i ~24px la "C" sembra una "O" */
+.hero__title, .section h2, .thesis__title, .step__label h3, .stat__num, .metric__val b, .nav__logo {
+  font-family: var(--font-pixel); letter-spacing: .01em !important;
+  font-weight: 400 !important; font-synthesis: none;   /* Jersey 15 ha un solo peso: niente grassetto finto */
+}
+.hero__title { font-size: clamp(56px, 9.6vw, 124px); line-height: .92; }
+.section h2 { font-size: clamp(42px, 6vw, 68px); }
+.thesis__title { font-size: clamp(36px, 5.2vw, 60px) !important; line-height: 1.02; }
+.step__label h3 { font-size: clamp(30px, 3.6vw, 40px); }
+.stat__num { font-size: clamp(48px, 6vw, 70px); }
+.metric__val b { font-size: 42px; line-height: 1; }
+.nav__logo { font-size: 28px !important; }
+
+/* titolo a bande di colore, stile schermata retrò */
+.hl {
+  background: linear-gradient(180deg, var(--pink) 0 30%, var(--cherry-bright) 30% 62%, #C8184A 62% 84%, var(--cherry) 84%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero__title .hl { text-shadow: none; filter: drop-shadow(5px 5px 0 rgba(122, 15, 39, .55)); }
+
+/* angoli a gradino su elementi interattivi */
+.btn, .tabs button, .lang, .lang button, .chips li, .nav__burger, .metric__method, .case__pill, .skip { border-radius: 0 !important; clip-path: var(--notch); }
+.chips li, .metric__method { --px: 2px; }
+.lang button { --px: 2px; }
+.btn { --px: 4px; }
+.btn--primary { box-shadow: none; background: var(--cherry); }
+.btn--primary:hover { background: #C8184A; transform: translate(-2px, -2px); }
+.btn--ghost:hover { transform: translate(-2px, -2px); }
+
+/* card squadrate con ombra netta all'hover */
+.card, .chart-card, .metric, .xp__card, .quote, .finding, .project, .contact__item, .pnode, .stats, .readout, .tooltip, .tableview table { border-radius: 0 !important; }
+.metric:hover, .xp__card:hover, .project:hover, .contact__item:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 0 rgba(122, 15, 39, .6); }
+.tooltip { box-shadow: var(--shadow-px); }
+.readout { box-shadow: 6px 6px 0 0 rgba(0, 0, 0, .45); }
+.card--now { box-shadow: 6px 6px 0 0 rgba(122, 15, 39, .35); }
+
+/* piccoli elementi pixel */
+.pulse, .pulse::after { border-radius: 0; }
+.pulse::after { animation: pulse-px 1.6s steps(4) infinite; }
+@keyframes pulse-px { to { transform: scale(2.6); opacity: 0; } }
+.legend i, .cefr__dots i, .scale__bar, .tooltip .tt-sw, .quote__lvl i, .mk { border-radius: 0 !important; }
+.section__idx::after { height: 2px; width: 44px; background: repeating-linear-gradient(90deg, var(--cherry-bright) 0 4px, transparent 4px 8px); }
+.stat__num::after { width: 30px; height: 6px; border-radius: 0; background: repeating-linear-gradient(90deg, var(--cherry-bright) 0 6px, transparent 6px 12px); }
+.caret { width: 10px; }
+.nav__logo { font-size: 22px; }
+.nav__links a { border-radius: 0; }
+.pconn path.flow { stroke-linecap: butt; stroke-dasharray: 4 6; }
+@keyframes flow { to { stroke-dashoffset: -10; } }
+.xp__card ul.bul li::marker { content: "■  "; font-size: .7em; }
+.findings .finding { border-left: 4px solid var(--cherry); }
+.project__viz svg { shape-rendering: crispEdges; }
+
+/* freccia di scroll in pixel */
+.hero__scroll .px-arrow {
+  width: 4px; height: 4px; background: transparent; margin-top: 10px;
+  box-shadow:
+    -8px -8px 0 var(--cherry-bright), 8px -8px 0 var(--cherry-bright),
+    -4px -4px 0 var(--cherry-bright), 4px -4px 0 var(--cherry-bright),
+    0 0 0 var(--cherry-bright);
+  animation: px-bounce 1.4s steps(3) infinite;
+}
+@keyframes px-bounce { 50% { transform: translateY(6px); } }
+
+/* scrollbar e selezione in tinta */
+::-webkit-scrollbar { width: 12px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line-2); border: 3px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--cherry); }
+
+@media (max-width: 860px) {
+  .hero__title .hl { filter: drop-shadow(3px 3px 0 rgba(122, 15, 39, .55)); }
+}

@@ -20,9 +20,9 @@
     new Intl.NumberFormat(lang === "it" ? "it-IT" : "en-GB", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" }).format(v);
 
   /* Barra orizzontale: estremo dati arrotondato (4px), base squadrata */
-  function hbar(x, y, w, h, r = 4) {
+  function hbar(x, y, w, h, r = 3) {
     r = Math.min(r, w, h / 2);
-    return `M${x},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h - r} Q${x + w},${y + h} ${x + w - r},${y + h} H${x} Z`;
+    return `M${x},${y} H${x + w - r} V${y + r} H${x + w} V${y + h - r} H${x + w - r} V${y + h} H${x} Z`;
   }
 
   /* ---------- tooltip condiviso ---------- */
@@ -61,7 +61,7 @@
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.setAttribute("aria-label", T["journey.chart"]);
     const now = new Date(), today = now.getFullYear() + now.getMonth() / 12 + now.getDate() / 365;
-    const x0 = 2016, x1 = Math.max(2027, Math.ceil(today + .2));
+    const x0 = Math.floor(Math.min(...items.map(it => ym(it.start)))), x1 = Math.max(2027, Math.ceil(today + .2));
     const x = v => left + (v - x0) / (x1 - x0) * (W - left - right);
 
     const grid = S("g", { class: "grid" }, svg);
@@ -80,12 +80,16 @@
       const g = S("g", { class: "row", tabindex: 0, role: "listitem", "aria-label": `${it.name[lang]}: ${it.detail[lang]}, ${it.start} – ${it.end || T["journey.present"]}` }, svg);
       S("rect", { x: 0, y, width: W, height: rowH, fill: "transparent" }, g);
       S("text", { x: left - 14, y: y + rowH / 2 + 4, "text-anchor": "end", class: "t-label" }, g).textContent = it.name[lang];
-      const bar = S("path", { d: hbar(x(s), by, Math.max(4, x(e) - x(s)), h), fill: colors[it.type], class: "bar grow" }, g);
+      const bar = S("g", { class: "bar grow", fill: colors[it.type] }, g);
+      const mw = (x(1) - x(0)) / 12;
+      for (let t = s; t < e - 1e-6; t += 1 / 12) {
+        S("rect", { x: x(t), y: by, width: Math.max(1, Math.min(mw, x(e) - x(t)) - 1), height: h }, bar);
+      }
       bar.style.transitionDelay = (0.15 + i * 0.12) + "s";
       if (!it.end) {
-        const dot = S("circle", { cx: x(e), cy: by + h / 2, r: 5, fill: colors[it.type], stroke: C.surface, "stroke-width": 2, class: "fade" }, g);
+        const dot = S("rect", { x: x(e) - 2, y: by - 2, width: 6, height: h + 4, fill: colors[it.type], stroke: C.surface, "stroke-width": 2, class: "fade" }, g);
         dot.style.transitionDelay = (0.4 + i * 0.12) + "s";
-        const ring = S("circle", { cx: x(e), cy: by + h / 2, r: 5, fill: "none", stroke: colors[it.type], class: "ping" }, g);
+        S("rect", { x: x(e) - 2, y: by - 2, width: 6, height: h + 4, fill: "none", stroke: colors[it.type], class: "ping" }, g);
       }
       const dateTxt = (d) => d ? d.replace(/(\d{4})-(\d{2})/, (_, Y, M) => new Date(Y, M - 1).toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", { month: "short", year: "numeric" })) : T["journey.present"];
       bindTip(g, () => `<b>${it.name[lang]}</b><br>${it.detail[lang]}<br><span class="tt-k">${it.place} · ${dateTxt(it.start)} – ${dateTxt(it.end)}</span>`);
@@ -118,10 +122,10 @@
       S("line", { x1: 4, x2: 296, y1: 16, y2: 16, stroke: "#4A343C", "stroke-width": 1 }, svg);
       const iqrW = Math.max(4, sx(m.p75) - sx(m.p25));
       const iqrX = Math.min(sx(m.p25), 296 - iqrW);
-      const r = S("rect", { x: iqrX, y: 10, width: iqrW, height: 12, rx: 3, fill: C.data, opacity: .35, class: "grow-c" }, svg);
+      const r = S("rect", { x: iqrX, y: 10, width: iqrW, height: 12, fill: C.data, opacity: .35, class: "grow-c" }, svg);
       r.style.transitionDelay = (0.2 + i * 0.08) + "s";
       S("line", { x1: sx(m.med), x2: sx(m.med), y1: 7, y2: 25, stroke: C.data, "stroke-width": 2, class: "fade" }, svg);
-      const dot = S("circle", { cx: sx(m.mean), cy: 16, r: 4.5, fill: C.text, stroke: C.surface, "stroke-width": 2, class: "fade" }, svg);
+      const dot = S("rect", { x: sx(m.mean) - 4.5, y: 11.5, width: 9, height: 9, fill: C.text, stroke: C.surface, "stroke-width": 2, class: "fade" }, svg);
       dot.style.transitionDelay = (0.5 + i * 0.08) + "s";
       S("text", { x: 4, y: 40 }, svg).textContent = fmt(lang, m.min);
       S("text", { x: 296, y: 40, "text-anchor": "end" }, svg).textContent = fmt(lang, m.max);
@@ -190,7 +194,7 @@
         const r = get(L[i], L[j]);
         const cx = left + j * cs, cy = top + (i - 1) * cs;
         const g = S("g", { class: "cell", tabindex: 0, "aria-label": `${L[i]} – ${L[j]}: ρ = ${fmt(lang, r, 3)}` }, svg);
-        const rect = S("rect", { x: cx + 1, y: cy + 1, width: cs - 2, height: cs - 2, rx: 4, fill: diverge(r), class: "grow-c" }, g);
+        const rect = S("rect", { x: cx + 1, y: cy + 1, width: cs - 2, height: cs - 2, fill: diverge(r), class: "grow-c" }, g);
         rect.style.transitionDelay = (0.08 * (i + j)) + "s";
         if (Math.abs(r) >= 0.2) {
           const t = S("text", { x: cx + cs / 2, y: cy + cs / 2 + 4, "text-anchor": "middle", class: "t-value fade" }, g);
@@ -263,10 +267,10 @@
     series.forEach((s, si) => {
       const d = data.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(p[s.k])}`).join(" ");
       S("path", { d: d + ` L${x(data.length - 1)},${y(0)} L${x(0)},${y(0)} Z`, fill: s.color, "fill-opacity": .1, class: "fade" }, svg);
-      const path = S("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round", pathLength: 1, class: "draw" }, svg);
+      const path = S("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "miter", "stroke-linecap": "square", pathLength: 1, class: "draw" }, svg);
       path.style.transitionDelay = (0.1 + si * 0.3) + "s";
       data.forEach((p, i) => {
-        const c = S("circle", { cx: x(i), cy: y(p[s.k]), r: 4, fill: s.color, stroke: C.surface, "stroke-width": 2, class: "fade" }, svg);
+        const c = S("rect", { x: x(i) - 4.5, y: y(p[s.k]) - 4.5, width: 9, height: 9, fill: s.color, stroke: C.surface, "stroke-width": 2, class: "fade" }, svg);
         c.style.transitionDelay = (0.5 + i * 0.08 + si * 0.3) + "s";
       });
       const last = data[data.length - 1];
@@ -349,17 +353,17 @@
     sk.forEach((s, i) => {
       const g = S("g", { class: "node fade", tabindex: 0, "aria-label": `${s.name[lang]} → ${s.to.map(id => cx[ctxIndex[id]].name[lang]).join(", ")}` }, nodeG);
       g.style.transitionDelay = (i * 0.04) + "s";
-      S("rect", { x: 0, y: sy(i), width: sW, height: nodeH, rx: 8 }, g);
+      S("rect", { x: 0, y: sy(i), width: sW, height: nodeH }, g);
       S("text", { x: 14, y: sy(i) + nodeH / 2 + 5 }, g).textContent = s.name[lang];
-      S("circle", { cx: sW, cy: sy(i) + nodeH / 2, r: 3.5, fill: C.data }, g);
+      S("rect", { x: sW - 3, y: sy(i) + nodeH / 2 - 3, width: 6, height: 6, fill: C.data }, g);
       nodes.s.push(g); wire(g, "s", i);
     });
     cx.forEach((c, i) => {
       const g = S("g", { class: "node ctx fade", tabindex: 0, "aria-label": c.name[lang] }, nodeG);
       g.style.transitionDelay = (0.3 + i * 0.08) + "s";
-      S("rect", { x: cX, y: cy(i), width: cW, height: cH, rx: 10 }, g);
+      S("rect", { x: cX, y: cy(i), width: cW, height: cH }, g);
       S("text", { x: cX + 18, y: cy(i) + cH / 2 + 5 }, g).textContent = c.name[lang];
-      S("circle", { cx: cX, cy: cy(i) + cH / 2, r: 4, fill: C.data }, g);
+      S("rect", { x: cX - 4, y: cy(i) + cH / 2 - 4, width: 8, height: 8, fill: C.data }, g);
       nodes.c[c.id] = g; wire(g, "c", c.id);
     });
     svg.addEventListener("mouseleave", blur);
@@ -378,8 +382,15 @@
     const lg = S("linearGradient", { id: "spk", x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
     S("stop", { offset: 0, "stop-color": C.data, "stop-opacity": .35 }, lg);
     S("stop", { offset: 1, "stop-color": C.data, "stop-opacity": 0 }, lg);
-    S("path", { d: line + ` L310,120 L10,120 Z`, fill: "url(#spk)" }, svg);
-    S("path", { d: line, fill: "none", stroke: C.data, "stroke-width": 2, "vector-effect": "non-scaling-stroke", pathLength: 1, class: "draw" }, svg);
+    // colonne a pixel: ogni anno una pila di blocchi
+    const bw = 300 / d.length;
+    d.forEach((v, i) => {
+      const n = Math.max(1, Math.round(v / 36 * 9));
+      for (let k = 0; k < n; k++) {
+        S("rect", { x: 10 + i * bw + 6, y: 112 - (k + 1) * 11, width: bw - 12, height: 9,
+          fill: k === n - 1 ? C.data : "#B3143C", opacity: k === n - 1 ? 1 : 0.35 + k * 0.05 }, svg);
+      }
+    });
   }
 
   window.Charts = {

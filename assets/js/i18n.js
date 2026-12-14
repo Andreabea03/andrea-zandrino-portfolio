@@ -29,7 +29,7 @@ window.I18N = {
 
     "journey.title": "Percorso",
     "journey.sub": "Formazione ed esperienze, disegnate come una serie temporale.",
-    "journey.chart": "Formazione ed esperienze, 2016 – oggi",
+    "journey.chart": "Formazione ed esperienze, 2021 – oggi",
     "journey.edu": "Formazione", "journey.work": "Lavoro", "journey.present": "oggi",
 
     "thesis.kicker": "Tesi magistrale · Università Bocconi · 2026",
@@ -98,7 +98,6 @@ window.I18N = {
     "contact.title": "Parliamo di dati",
     "contact.sub": "Per collaborazioni, opportunità o anche solo per scambiare due idee su dati e NLP.",
     "contact.cvIt": "Curriculum in italiano ↓", "contact.cvEn": "Curriculum in inglese ↓",
-    "footer.note": "Grafici costruiti sui dati reali della tesi.",
     "ui.table": "Mostra tabella",
     "cv": "assets/cv/CV_Zandrino_ITA.pdf"
   },
@@ -129,7 +128,7 @@ window.I18N = {
 
     "journey.title": "Journey",
     "journey.sub": "Education and experience, plotted as a time series.",
-    "journey.chart": "Education and experience, 2016 – today",
+    "journey.chart": "Education and experience, 2021 – today",
     "journey.edu": "Education", "journey.work": "Work", "journey.present": "today",
 
     "thesis.kicker": "MSc thesis · Bocconi University · 2026",
@@ -198,7 +197,6 @@ window.I18N = {
     "contact.title": "Let's talk data",
     "contact.sub": "For collaborations, opportunities, or just to swap ideas about data and NLP.",
     "contact.cvIt": "CV in Italian ↓", "contact.cvEn": "CV in English ↓",
-    "footer.note": "Charts built on the thesis' real data.",
     "ui.table": "Show table",
     "cv": "assets/cv/CV_Zandrino_ENG.pdf"
   }
@@ -214,9 +212,8 @@ window.CONTENT = {
 
   // Gantt: date come "AAAA-MM"; end null = in corso
   timeline: [
-    { type: "edu", name: { it: "Liceo Scientifico G. Galilei", en: "G. Galilei Scientific High School" }, place: "Nizza Monferrato", start: "2016-09", end: "2021-06", detail: { it: "Diploma di liceo scientifico", en: "Scientific high-school diploma" } },
     { type: "edu", name: { it: "Università di Bologna", en: "University of Bologna" }, place: "Bologna", start: "2021-09", end: "2024-07", detail: { it: "Laurea triennale in Economia e Finanza (CLEF)", en: "BSc in Economics and Finance (CLEF)" } },
-    { type: "edu", name: { it: "Vrije Universiteit Amsterdam", en: "Vrije Universiteit Amsterdam" }, place: "Amsterdam", start: "2023-09", end: "2024-02", detail: { it: "Semestre Erasmus", en: "Erasmus exchange semester" } },
+    { type: "edu", name: { it: "Erasmus · Amsterdam", en: "Erasmus · Amsterdam" }, place: "Vrije Universiteit Amsterdam", start: "2023-09", end: "2024-02", detail: { it: "Semestre di scambio Erasmus alla Vrije Universiteit Amsterdam", en: "Erasmus exchange semester at Vrije Universiteit Amsterdam" } },
     { type: "edu", name: { it: "Università Bocconi", en: "Bocconi University" }, place: "Milano", start: "2024-09", end: "2026-10", detail: { it: "Laurea magistrale in Data Science and Business Analytics", en: "MSc in Data Science and Business Analytics" } },
     { type: "work", name: { it: "Azimut Marketplace", en: "Azimut Marketplace" }, place: "Milano", start: "2024-10", end: "2025-02", detail: { it: "Junior Digital Sales – Stage", en: "Junior Digital Sales Intern" } },
     { type: "work", name: { it: "Vinhood", en: "Vinhood" }, place: "Milano", start: "2025-09", end: "2026-03", detail: { it: "Data Analyst – Stage", en: "Data Analyst Intern" } },

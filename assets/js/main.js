@@ -158,13 +158,18 @@
     const GREY = [92, 74, 80];
     const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
     const RGB = COLORS.map(hex);
-    let W, H, dpr, pts = [], cents = [], k = 4, iter = 0, phase = "assign", holdUntil = 0, lastStep = 0, running = true;
+    let W, H, dpr, pts = [], cents = [], k = 4, iter = 0, phase = "assign", holdUntil = 0, lastStep = 0, running = true, gridPat = null;
+    const PX = 4, sn = v => Math.round(v / PX) * PX;   // tutto agganciato a una griglia di pixel
     const mouse = { x: -1e4, y: -1e4 };
 
     function size() {
       dpr = Math.min(2, devicePixelRatio || 1);
       W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // griglia di puntini, come carta millimetrata
+      const tile = document.createElement("canvas"); tile.width = tile.height = 24;
+      const tc = tile.getContext("2d"); tc.fillStyle = "rgba(245,237,230,0.06)"; tc.fillRect(0, 0, 2, 2);
+      gridPat = ctx.createPattern(tile, "repeat");
     }
     const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 
@@ -180,8 +185,10 @@
       const old = pts;
       pts = Array.from({ length: n }, (_, i) => {
         const b = blobs[i % k];
-        const tx = Math.max(xa, Math.min(xb, b.x + gauss() * b.s * 1.4));
-        const ty = Math.max(ya, Math.min(yb, b.y + gauss() * b.s));
+        let tx, ty, tries = 0;   // ricampiona invece di schiacciare sui bordi
+        do { tx = b.x + gauss() * b.s * 1.4; ty = b.y + gauss() * b.s; }
+        while ((tx < xa || tx > xb || ty < ya || ty > yb) && ++tries < 20);
+        tx = Math.max(xa, Math.min(xb, tx)); ty = Math.max(ya, Math.min(yb, ty));
         const o = old[i];
         return { x: o ? o.x : tx, y: o ? o.y : ty, tx, ty, ox: 0, oy: 0, c: null, col: o ? o.col : [...GREY] };
       });
@@ -217,6 +224,7 @@
 
     function draw(t) {
       ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = gridPat; ctx.fillRect(0, 0, W, H);
       // punti -> centroide
       pts.forEach(p => {
         const dx = p.x + p.ox - mouse.x, dy = p.y + p.oy - mouse.y, d2 = dx * dx + dy * dy;
@@ -235,20 +243,24 @@
       });
       pts.forEach(p => {
         ctx.fillStyle = `rgb(${p.col.map(Math.round).join(",")})`;
-        ctx.beginPath(); ctx.arc(p.x + p.ox, p.y + p.oy, 2.3, 0, 7); ctx.fill();
+        ctx.fillRect(sn(p.x + p.ox) - PX / 2, sn(p.y + p.oy) - PX / 2, PX, PX);
       });
       // centroidi con scia
       cents.forEach(c => {
         c.dx += (c.x - c.dx) * 0.12; c.dy += (c.y - c.dy) * 0.12;
         const col = COLORS[c.color];
-        ctx.setLineDash([2, 5]); ctx.strokeStyle = col; ctx.globalAlpha = 0.55;
-        ctx.beginPath(); c.trail.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-        ctx.lineTo(c.dx, c.dy); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-        const pulse = 12 + Math.sin(t / 380 + c.color) * 2;
-        ctx.strokeStyle = col; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(c.dx, c.dy, pulse, 0, 7); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(c.dx - 6, c.dy); ctx.lineTo(c.dx + 6, c.dy); ctx.moveTo(c.dx, c.dy - 6); ctx.lineTo(c.dx, c.dy + 6); ctx.stroke();
-        ctx.lineWidth = 1;
+        // scia: blocchi lungo il percorso del centroide
+        ctx.fillStyle = col; ctx.globalAlpha = 0.5;
+        c.trail.forEach(([x, y]) => ctx.fillRect(sn(x) - 3, sn(y) - 3, 6, 6));
+        ctx.setLineDash([PX, PX]); ctx.strokeStyle = col; ctx.lineCap = "butt";
+        ctx.beginPath(); c.trail.forEach(([x, y], i) => i ? ctx.lineTo(sn(x), sn(y)) : ctx.moveTo(sn(x), sn(y)));
+        ctx.lineTo(sn(c.dx), sn(c.dy)); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+        // mirino pixel: cornice quadrata che "respira" a scatti + croce
+        const cx = sn(c.dx), cy = sn(c.dy), r = Math.floor(t / 400 + c.color) % 2 ? 14 : 18;
+        ctx.fillStyle = col;
+        [[-r, -r], [r - 6, -r], [-r, r - 2], [r - 6, r - 2]].forEach(([x, y]) => ctx.fillRect(cx + x, cy + y, 6, 2));
+        [[-r, -r], [r - 2, -r], [-r, r - 6], [r - 2, r - 6]].forEach(([x, y]) => ctx.fillRect(cx + x, cy + y, 2, 6));
+        ctx.fillRect(cx - 6, cy - 1, 12, 2); ctx.fillRect(cx - 1, cy - 6, 2, 12);
       });
     }
 
