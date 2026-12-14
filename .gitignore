@@ -1,0 +1,22 @@
+# Dipendenze e build
+node_modules/
+dist/
+build/
+.cache/
+
+# Python / notebook
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Ambiente e segreti
+.env
+.env.*
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
