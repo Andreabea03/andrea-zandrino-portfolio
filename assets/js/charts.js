@@ -92,7 +92,7 @@
         S("rect", { x: x(e) - 2, y: by - 2, width: 6, height: h + 4, fill: "none", stroke: colors[it.type], class: "ping" }, g);
       }
       const dateTxt = (d) => d ? d.replace(/(\d{4})-(\d{2})/, (_, Y, M) => new Date(Y, M - 1).toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", { month: "short", year: "numeric" })) : T["journey.present"];
-      bindTip(g, () => `<b>${it.name[lang]}</b><br>${it.detail[lang]}<br><span class="tt-k">${it.place} · ${dateTxt(it.start)} – ${dateTxt(it.end)}</span>`);
+      bindTip(g, () => `<b>${it.name[lang]}</b><br>${it.detail[lang]}<br><span class="tt-k">${it.place[lang]} · ${dateTxt(it.start)} – ${dateTxt(it.end)}</span>`);
     });
     S("text", { x: x(today) - 4, y: H - 6, "text-anchor": "end" }, tg).textContent = T["journey.present"];
     svg.setAttribute("role", "list");

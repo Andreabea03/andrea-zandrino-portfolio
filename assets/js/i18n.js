@@ -10,7 +10,8 @@ window.I18N = {
 
     "hero.typed": "andrea.describe()",
     "hero.lede": "Trasformo testi e dati disordinati in analisi chiare: dalla classificazione di keyword multilingue alla valutazione di documenti societari con gli LLM.",
-    "hero.cta1": "Esplora la tesi", "hero.cta2": "Scarica il CV",
+    "hero.cta1": "Scopri la mia tesi magistrale", "hero.cta2": "Scarica il CV",
+    "hero.note": "La tesi: misurare con NLP e LLM la qualità dei report aziendali di due diligence.",
     "hero.live": "k-means in tempo reale", "hero.iter": "iterazione", "hero.inertia": "inerzia",
     "hero.hint": "clicca sul grafico per rigenerare i dati",
 
@@ -22,19 +23,19 @@ window.I18N = {
     "about.title": "Chi sono",
     "about.p1": "Sono una <b>data scientist</b> con una formazione in economia e finanza. Mi sono laureata in <b>Data Science and Business Analytics</b> all'Università Bocconi, dopo la triennale in Economia e Finanza all'Università di Bologna e un semestre Erasmus alla Vrije Universiteit Amsterdam.",
     "about.p2": "Lavoro dove si incontrano dati, linguaggio e business: costruisco <b>pipeline Python</b> per pulire e classificare dati testuali, uso <b>NLP e LLM</b> per estrarre segnali dai documenti, e preparo <b>dashboard e report</b> che aiutano a prendere decisioni.",
-    "about.p3": "Mi piacciono i problemi in cui il dato non è già pronto: keyword in tante lingue diverse, PDF che non vogliono diventare testo, documenti che dicono molto senza dire niente.",
+    "about.p3": "Il mio lavoro unisce analisi statistica, machine learning e natural language processing, con applicazioni in market intelligence, analisi della disclosure aziendale e business analytics.",
     "about.now": "Ora", "about.remote": "Milano, da remoto",
     "about.nowText": "Analizzo i dati di ricerca online nel Food &amp; Beverage per mappare la domanda di prodotti, ingredienti e gusti sui mercati internazionali.",
     "about.langs": "Lingue · QCER",
 
     "journey.title": "Percorso",
     "journey.sub": "Formazione ed esperienze, disegnate come una serie temporale.",
-    "journey.chart": "Formazione ed esperienze, 2021 – oggi",
+    "journey.chart": "Formazione ed esperienze",
     "journey.edu": "Formazione", "journey.work": "Lavoro", "journey.present": "oggi",
 
     "thesis.kicker": "Tesi magistrale · Università Bocconi · 2026",
     "thesis.supervisor": "Relatore: Prof. Clément Mazet-Sonilhac",
-    "thesis.abstract": "La legge francese sul <i>devoir de vigilance</i> (2017) obbliga le grandi imprese a pubblicare un <b>Plan de Vigilance</b>: come identificano e prevengono i rischi per diritti umani, salute e sicurezza e ambiente lungo tutta la catena del valore. Tutte devono trattare gli stessi temi. Ma <b>con quale qualità?</b> La tesi costruisce un framework riproducibile che misura la qualità della disclosure su <b>sei dimensioni</b>, combinando NLP rule-based e un LLM con retrieval (RAG), e la confronta con ciò che emerge nelle earnings call.",
+    "thesis.abstract": "La legge francese sul <i>devoir de vigilance</i> (2017) obbliga le grandi imprese a pubblicare un <b>Plan de Vigilance</b>: come identificano e prevengono i rischi per diritti umani, salute e sicurezza e ambiente lungo tutta la catena del valore. Coprire i temi richiesti, però, dice poco sulla qualità delle informazioni pubblicate. La tesi costruisce un framework riproducibile che misura la qualità della disclosure su <b>sei dimensioni</b>, combinando NLP rule-based e un LLM con retrieval (RAG), e la confronta con ciò che emerge nelle earnings call.",
     "thesis.pdf": "Leggi la tesi (PDF)", "thesis.code": "Codice su GitHub ↗",
 
     "t1.title": "La pipeline",
@@ -42,7 +43,7 @@ window.I18N = {
     "p.a.k": "Corpus", "p.a.t": "869 Plans de Vigilance", "p.a.d": "176 aziende · 2018–2025",
     "p.b.t": "PDF → testo", "p.b.d": "pulizia, normalizzazione, frasi e chunk",
     "p.c1.k": "NLP rule-based", "p.c1.d": "dizionari, TF-IDF, n-gram, leggibilità",
-    "p.c2.d": "gpt-4o-mini, T = 0, output JSON, run ripetuti",
+    "p.c2.d": "temperatura 0, output JSON, run ripetuti",
     "p.d.t": "6 punteggi per firm-year", "p.d.d": "+ evidenze testuali tracciabili",
 
     "t2.title": "Sei dimensioni di qualità",
@@ -98,7 +99,7 @@ window.I18N = {
     "contact.title": "Parliamo di dati",
     "contact.sub": "Per collaborazioni, opportunità o anche solo per scambiare due idee su dati e NLP.",
     "contact.cvIt": "Curriculum in italiano ↓", "contact.cvEn": "Curriculum in inglese ↓",
-    "ui.table": "Mostra tabella",
+    "ui.table": "Mostra tabella", "footer.city": "Milano",
     "cv": "assets/cv/CV_Zandrino_ITA.pdf"
   },
 
@@ -109,7 +110,8 @@ window.I18N = {
 
     "hero.typed": "andrea.describe()",
     "hero.lede": "I turn messy text and data into clear analysis: from classifying multilingual keywords to assessing corporate disclosures with LLMs.",
-    "hero.cta1": "Explore the thesis", "hero.cta2": "Download CV",
+    "hero.cta1": "Explore my MSc thesis", "hero.cta2": "Download CV",
+    "hero.note": "The thesis: measuring the quality of corporate due-diligence reports with NLP and LLMs.",
     "hero.live": "live k-means", "hero.iter": "iteration", "hero.inertia": "inertia",
     "hero.hint": "click the chart to reseed the data",
 
@@ -121,19 +123,19 @@ window.I18N = {
     "about.title": "About me",
     "about.p1": "I'm a <b>data scientist</b> with a background in economics and finance. I hold an MSc in <b>Data Science and Business Analytics</b> from Bocconi University, after a BSc in Economics and Finance at the University of Bologna and an Erasmus semester at Vrije Universiteit Amsterdam.",
     "about.p2": "I work where data, language and business meet: I build <b>Python pipelines</b> to clean and classify text data, use <b>NLP and LLMs</b> to extract signal from documents, and design <b>dashboards and reports</b> that support decisions.",
-    "about.p3": "I enjoy problems where the data isn't ready yet: keywords in many languages, PDFs that refuse to become text, documents that say a lot without saying anything.",
+    "about.p3": "My work combines statistical analysis, machine learning and natural language processing, with applications in market intelligence, corporate disclosure analysis and business analytics.",
     "about.now": "Now", "about.remote": "Milan, remote",
     "about.nowText": "I analyse online search data in Food &amp; Beverage to map demand for products, ingredients and flavours across international markets.",
     "about.langs": "Languages · CEFR",
 
     "journey.title": "Journey",
     "journey.sub": "Education and experience, plotted as a time series.",
-    "journey.chart": "Education and experience, 2021 – today",
+    "journey.chart": "Education and experience",
     "journey.edu": "Education", "journey.work": "Work", "journey.present": "today",
 
     "thesis.kicker": "MSc thesis · Bocconi University · 2026",
     "thesis.supervisor": "Supervisor: Prof. Clément Mazet-Sonilhac",
-    "thesis.abstract": "The French <i>Duty of Vigilance</i> law (2017) requires large companies to publish a <b>Plan de Vigilance</b> describing how they identify and prevent risks to human rights, health and safety and the environment across their value chain. Everyone must cover the same topics. But <b>how well?</b> The thesis builds a reproducible framework that measures disclosure quality along <b>six dimensions</b>, combining rule-based NLP with a retrieval-augmented LLM (RAG), and compares it with what surfaces in earnings calls.",
+    "thesis.abstract": "The French <i>Duty of Vigilance</i> law (2017) requires large companies to publish a <b>Plan de Vigilance</b> describing how they identify and prevent risks to human rights, health and safety and the environment across their value chain. Covering the required topics, however, says little about the quality of the information disclosed. The thesis builds a reproducible framework that measures disclosure quality along <b>six dimensions</b>, combining rule-based NLP with a retrieval-augmented LLM (RAG), and compares it with what surfaces in earnings calls.",
     "thesis.pdf": "Read the thesis (PDF)", "thesis.code": "Code on GitHub ↗",
 
     "t1.title": "The pipeline",
@@ -141,7 +143,7 @@ window.I18N = {
     "p.a.k": "Corpus", "p.a.t": "869 Plans de Vigilance", "p.a.d": "176 companies · 2018–2025",
     "p.b.t": "PDF → text", "p.b.d": "cleaning, normalisation, sentences & chunks",
     "p.c1.k": "Rule-based NLP", "p.c1.d": "dictionaries, TF-IDF, n-grams, readability",
-    "p.c2.d": "gpt-4o-mini, T = 0, JSON output, repeated runs",
+    "p.c2.d": "temperature 0, JSON output, repeated runs",
     "p.d.t": "6 scores per firm-year", "p.d.d": "+ traceable textual evidence",
 
     "t2.title": "Six quality dimensions",
@@ -197,7 +199,7 @@ window.I18N = {
     "contact.title": "Let's talk data",
     "contact.sub": "For collaborations, opportunities, or just to swap ideas about data and NLP.",
     "contact.cvIt": "CV in Italian ↓", "contact.cvEn": "CV in English ↓",
-    "ui.table": "Show table",
+    "ui.table": "Show table", "footer.city": "Milan",
     "cv": "assets/cv/CV_Zandrino_ENG.pdf"
   }
 };
@@ -212,12 +214,12 @@ window.CONTENT = {
 
   // Gantt: date come "AAAA-MM"; end null = in corso
   timeline: [
-    { type: "edu", name: { it: "Università di Bologna", en: "University of Bologna" }, place: "Bologna", start: "2021-09", end: "2024-07", detail: { it: "Laurea triennale in Economia e Finanza (CLEF)", en: "BSc in Economics and Finance (CLEF)" } },
-    { type: "edu", name: { it: "Erasmus · Amsterdam", en: "Erasmus · Amsterdam" }, place: "Vrije Universiteit Amsterdam", start: "2023-09", end: "2024-02", detail: { it: "Semestre di scambio Erasmus alla Vrije Universiteit Amsterdam", en: "Erasmus exchange semester at Vrije Universiteit Amsterdam" } },
-    { type: "edu", name: { it: "Università Bocconi", en: "Bocconi University" }, place: "Milano", start: "2024-09", end: "2026-10", detail: { it: "Laurea magistrale in Data Science and Business Analytics", en: "MSc in Data Science and Business Analytics" } },
-    { type: "work", name: { it: "Azimut Marketplace", en: "Azimut Marketplace" }, place: "Milano", start: "2024-10", end: "2025-02", detail: { it: "Junior Digital Sales – Stage", en: "Junior Digital Sales Intern" } },
-    { type: "work", name: { it: "Vinhood", en: "Vinhood" }, place: "Milano", start: "2025-09", end: "2026-03", detail: { it: "Data Analyst – Stage", en: "Data Analyst Intern" } },
-    { type: "work", name: { it: "Marcana Srl", en: "Marcana Srl" }, place: "Milano · remote", start: "2026-03", end: null, detail: { it: "Data Scientist & Data Analyst Junior", en: "Junior Data Scientist & Data Analyst" } }
+    { type: "edu", name: { it: "Università di Bologna", en: "University of Bologna" }, place: { it: "Bologna", en: "Bologna" }, start: "2021-09", end: "2024-07", detail: { it: "Laurea triennale in Economia e Finanza (CLEF)", en: "BSc in Economics and Finance (CLEF)" } },
+    { type: "edu", name: { it: "Vrije Universiteit (Erasmus)", en: "Vrije Universiteit (Erasmus)" }, place: { it: "Amsterdam", en: "Amsterdam" }, start: "2023-09", end: "2024-02", detail: { it: "Semestre di scambio, programma Erasmus", en: "Exchange semester, Erasmus Programme" } },
+    { type: "edu", name: { it: "Università Bocconi", en: "Bocconi University" }, place: { it: "Milano", en: "Milan" }, start: "2024-09", end: "2026-10", detail: { it: "Laurea magistrale in Data Science and Business Analytics", en: "MSc in Data Science and Business Analytics" } },
+    { type: "work", name: { it: "Azimut Marketplace", en: "Azimut Marketplace" }, place: { it: "Milano", en: "Milan" }, start: "2024-10", end: "2025-02", detail: { it: "Junior Digital Sales – Stage", en: "Junior Digital Sales Intern" } },
+    { type: "work", name: { it: "Vinhood", en: "Vinhood" }, place: { it: "Milano", en: "Milan" }, start: "2025-09", end: "2026-03", detail: { it: "Data Analyst – Stage", en: "Data Analyst Intern" } },
+    { type: "work", name: { it: "Marcana Srl", en: "Marcana Srl" }, place: { it: "Milano · da remoto", en: "Milan · remote" }, start: "2026-03", end: null, detail: { it: "Data Scientist & Data Analyst Junior", en: "Junior Data Scientist & Data Analyst" } }
   ],
 
   experience: [
@@ -225,14 +227,14 @@ window.CONTENT = {
       role: { it: "Data Scientist & Data Analyst Junior", en: "Junior Data Scientist & Data Analyst" },
       org: "Marcana Srl", place: { it: "Milano · da remoto", en: "Milan · remote" },
       dates: { it: "Mar 2026 – oggi", en: "Mar 2026 – present" }, current: true,
-      tags: ["Python", "Search data", "Taxonomies", "Reporting"],
+      tags: ["Python", "NLP", "Market research", "Business intelligence", "Search data", "Taxonomies", "Reporting"],
       bullets: {
         it: ["Analisi dei dati di ricerca online nel Food &amp; Beverage: domanda per categorie, ingredienti, gusti e occasioni di consumo nei mercati internazionali.",
-             "Pipeline <b>Python</b> per pulire, deduplicare e classificare keyword multilingue, mapparle su tassonomie di prodotto e aggregare i volumi.",
-             "Report e visualizzazioni su preferenze, trend e posizionamento competitivo per innovazione di prodotto ed espansione internazionale."],
+             "Pipeline <b>Python e NLP</b> per pulire, deduplicare e classificare keyword multilingue, mapparle su tassonomie di prodotto e aggregare i volumi.",
+             "Report di <b>ricerca di mercato e business intelligence</b> su preferenze, trend e posizionamento competitivo per innovazione di prodotto ed espansione internazionale."],
         en: ["Analyse online search data in Food &amp; Beverage: demand for categories, ingredients, flavours and consumption occasions across international markets.",
-             "Build <b>Python</b> workflows to clean, deduplicate and classify multilingual keywords, map them to product taxonomies and aggregate volumes.",
-             "Prepare reports and visualisations on preferences, trends and competitive positioning for product innovation and international expansion."]
+             "Build <b>Python and NLP</b> workflows to clean, deduplicate and classify multilingual keywords, map them to product taxonomies and aggregate volumes.",
+             "Prepare <b>market research and business intelligence</b> reports on preferences, trends and competitive positioning for product innovation and international expansion."]
       }
     },
     {

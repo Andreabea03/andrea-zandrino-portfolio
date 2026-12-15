@@ -7,8 +7,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  let lang = localStorage.getItem("lang") ||
-    ((navigator.language || "it").toLowerCase().startsWith("it") ? "it" : "en");
+  // inglese di default; si ricorda solo la lingua scelta con i pulsanti IT/EN
+  let lang = localStorage.getItem("lang-choice") === "it" ? "it" : "en";
 
   /* ---------------- reveal on scroll ---------------- */
   const revealIO = new IntersectionObserver(entries => {
@@ -50,7 +50,7 @@
 
   /* ---------------- lingua ---------------- */
   function applyLang(l) {
-    lang = l; localStorage.setItem("lang", l);
+    lang = l;
     const T = I18N[l];
     document.documentElement.lang = l;
     $$("[data-i18n]").forEach(el => { const v = T[el.dataset.i18n]; if (typeof v === "string") el.innerHTML = v; });
@@ -60,7 +60,7 @@
     Charts.renderAll(l);
     observeCounters();
   }
-  $$(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  $$(".lang button").forEach(b => b.addEventListener("click", () => { localStorage.setItem("lang-choice", b.dataset.lang); applyLang(b.dataset.lang); }));
 
   /* ---------------- nav ---------------- */
   const nav = $("#nav");
