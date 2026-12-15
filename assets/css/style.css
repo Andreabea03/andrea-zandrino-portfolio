@@ -253,6 +253,7 @@ b { font-weight: 600; color: var(--text); }
 .thesis__intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; margin-bottom: 30px; }
 .thesis__intro p { color: var(--text-2); font-size: 18px; }
 .thesis__actions { display: grid; gap: 22px; justify-items: start; }
+.thesis__btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .step { margin-top: 80px; }
 .step__label { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
