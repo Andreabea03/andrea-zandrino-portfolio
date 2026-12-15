@@ -1,4 +1,4 @@
-# Andrea Zandrino — Portfolio
+# Andrea B. Zandrino — Portfolio
 
 Sito portfolio di Andrea B. Zandrino, Data Scientist. Sito statico (HTML, CSS e JS senza librerie esterne, nessun passaggio di build), bilingue IT/EN.
 
