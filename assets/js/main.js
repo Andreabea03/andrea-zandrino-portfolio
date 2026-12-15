@@ -128,7 +128,7 @@
   }
   function renderQuotes() {
     const T = I18N[lang];
-    const lvlTxt = { high: lang === "it" ? "esempio alto" : "high example", low: lang === "it" ? "esempio basso" : "low example", mix: lang === "it" ? "profilo misto" : "mixed profile" };
+    const lvlTxt = { high: lang === "it" ? "punteggio alto" : "high example", low: lang === "it" ? "punteggio basso" : "low example", mix: lang === "it" ? "profilo misto" : "mixed profile" };
     const box = $("#quotes");
     box.innerHTML = CONTENT.quotes[currentTab].map(q => `
       <article class="quote">
