@@ -31,9 +31,3 @@ Basta aprire `index.html` nel browser, oppure:
 ```
 python -m http.server 8000
 ```
-
-## Pubblicazione (GitHub Pages)
-
-1. Pubblica il repository su GitHub.
-2. Settings → Pages → Source: *Deploy from a branch*, branch `main`, cartella `/ (root)`.
-3. Il sito sarà su `https://<utente>.github.io/<nome-repo>/`.
